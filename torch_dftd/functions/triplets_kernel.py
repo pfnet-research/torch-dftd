@@ -113,7 +113,22 @@ else:
     _calc_triplets_core_gpu_kernel = None
 
 
-def _count_triplets(counts: Tensor) -> int:
+def count_triplets(counts: Tensor) -> int:
+    """Count the triplets that calc_triplets would enumerate.
+
+    Args:
+        counts: A one-dimensional int64 tensor of nonnegative edge counts,
+            one per source atom after filtering edges to dst >= src.
+
+    Returns:
+        The total number of unordered pairs of edges sharing a source atom.
+    """
+    if counts.dtype != torch.int64:
+        raise TypeError("counts must have dtype torch.int64")
+    if counts.ndim != 1:
+        raise ValueError("counts must be one-dimensional")
+    if torch.any(counts < 0):
+        raise ValueError("counts must be nonnegative")
     return int(torch.sum(counts * (counts - 1) // 2).item())
 
 
@@ -131,7 +146,7 @@ def _calc_triplets_core_gpu(
     if not _cupy_available:
         raise ImportError("Please install cupy to use `_calc_triplets_core_gpu`!")
     device = unique.device
-    n_triplets = _count_triplets(counts)
+    n_triplets = count_triplets(counts)
 
     # (n_triplet_edges, 3)
     triplet_node_index = torch.zeros((n_triplets, 3), dtype=torch.long, device=device)
