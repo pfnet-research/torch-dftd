@@ -169,8 +169,8 @@ def edisp(
         r0ab (Tensor): (n_atom_types, n_atom_types) Pre-computed R0AB parameter
         rcov (Tensor): (n_atom_types,) Pre-computed Rcov parameter
         r2r4 (Tensor): (n_atom_types,) Pre-computed R2R4 parameter
-        params (dict): Parameters for the exchange-correlation functional. The keys
-            match variable names in the original Fortran implementation of DFT-D3.
+        params (dict): xc-dependent parameters. alp, s6, rs6, s18, rs18.
+            The keys match variable names in the original Fortran implementation of DFT-D3.
             `s18` denotes `s8`, the scale factor for the eighth-order dispersion term.
             See `get_dftd3_default_params` for the meanings of `rs6` and `rs18`.
         cutoff (float or None): cutoff distance in **bohr**
