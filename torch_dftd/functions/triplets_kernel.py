@@ -113,6 +113,10 @@ else:
     _calc_triplets_core_gpu_kernel = None
 
 
+def _count_triplets(counts: Tensor) -> int:
+    return int(torch.sum(counts * (counts - 1) // 2).item())
+
+
 def _calc_triplets_core_gpu(
     counts: Tensor,
     unique: Tensor,
@@ -127,7 +131,7 @@ def _calc_triplets_core_gpu(
     if not _cupy_available:
         raise ImportError("Please install cupy to use `_calc_triplets_core_gpu`!")
     device = unique.device
-    n_triplets = int(torch.sum(counts * (counts - 1) / 2).item())
+    n_triplets = _count_triplets(counts)
 
     # (n_triplet_edges, 3)
     triplet_node_index = torch.zeros((n_triplets, 3), dtype=torch.long, device=device)
