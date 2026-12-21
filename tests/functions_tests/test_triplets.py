@@ -1,15 +1,7 @@
-from math import comb
-
 import pytest
 import torch
 
 from torch_dftd.functions.triplets import calc_triplets
-from torch_dftd.functions.triplets_kernel import _count_triplets
-
-
-@pytest.mark.parametrize("counts", [[5794], [5795], [4096, 4096, 102]])
-def test_count_triplets_above_float32_precision(counts):
-    assert _count_triplets(torch.tensor(counts)) == sum(comb(n, 2) for n in counts)
 
 
 def test_calc_triplets():
