@@ -16,7 +16,10 @@ class DFTD3Module(BaseDFTDModule):
     """DFTD3Module
 
     Args:
-        params (dict): xc-dependent parameters. alp, s6, rs6, s18, rs18.
+        params (dict): Parameters for the exchange-correlation functional. The keys
+            match variable names in the original Fortran implementation of DFT-D3.
+            `s18` denotes `s8`, the scale factor for the eighth-order dispersion term.
+            See `get_dftd3_default_params` for the meanings of `rs6` and `rs18`.
         cutoff (float): cutoff distance in angstrom. Default value is 95bohr := 50 angstrom.
         cnthr (float): coordination number cutoff distance in angstrom.
             Default value is 40bohr := 21 angstrom.

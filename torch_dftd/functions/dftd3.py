@@ -169,7 +169,10 @@ def edisp(
         r0ab (Tensor): (n_atom_types, n_atom_types) Pre-computed R0AB parameter
         rcov (Tensor): (n_atom_types,) Pre-computed Rcov parameter
         r2r4 (Tensor): (n_atom_types,) Pre-computed R2R4 parameter
-        params (dict): xc-dependent parameters. alp, s6, rs6, s18, rs18.
+        params (dict): Parameters for the exchange-correlation functional. The keys
+            match variable names in the original Fortran implementation of DFT-D3.
+            `s18` denotes `s8`, the scale factor for the eighth-order dispersion term.
+            See `get_dftd3_default_params` for the meanings of `rs6` and `rs18`.
         cutoff (float or None): cutoff distance in **bohr**
         cnthr (float or None): cutoff distance for coordination number calculation in **bohr**
         batch (Tensor or None): (n_atoms,)
@@ -184,7 +187,7 @@ def edisp(
         k2 (float):
         k3 (float):
         cutoff_smoothing (str): cutoff smoothing makes gradient smooth at `cutoff` distance
-        damping (str): damping method, only "zero" is supported.
+        damping (str): Damping method to apply. Use the same method as for `params`.
         bidirectional (bool): calculated `edge_index` is bidirectional or not.
         abc (bool): ATM 3-body interaction
         n_chunks (int or None): number of times to split c6 computation to reduce peak memory
