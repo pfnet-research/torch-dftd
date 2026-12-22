@@ -4,6 +4,7 @@ import torch
 from torch import Tensor
 
 from torch_dftd.functions.triplets_kernel import _calc_triplets_core_gpu
+from torch_dftd.functions.triplets_kernel import count_triplets as count_triplets
 
 
 def calc_triplets(
@@ -67,7 +68,7 @@ def calc_triplets(
 
 def _calc_triplets_core(counts, unique, dst, edge_indices, batch_edge, counts_cumsum, dtype):
     device = unique.device
-    n_triplets = torch.sum(counts * (counts - 1) / 2)
+    n_triplets = count_triplets(counts)
     if n_triplets == 0:
         # (n_triplet_edges, 3)
         triplet_node_index = torch.zeros((0, 3), dtype=torch.long, device=device)

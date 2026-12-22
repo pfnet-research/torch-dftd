@@ -97,8 +97,7 @@ def _getc6(
     # TODO(takagi) More balanced split like torch.tensor_split as, for example,
     # trying to split 13 elements into 6 chunks currently gives 5 chunks:
     # ([0, 1, 2], [3, 4, 5], [6, 7, 8], [9, 10, 11], [12])
-    n_chunks_t = torch.tensor(n_chunks)
-    chunk_size = torch.ceil(Zi.shape[0] / n_chunks_t).to(torch.int64)
+    chunk_size = (Zi.shape[0] + n_chunks - 1) // n_chunks
     c6s = []
     for i in range(0, n_chunks):
         chunk_start = i * chunk_size
