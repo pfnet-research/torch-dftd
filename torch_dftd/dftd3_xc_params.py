@@ -4,7 +4,7 @@ from typing import Dict
 def get_dftd3_default_params(
     damping: str = "zero", xc: str = "pbe", tz: bool = False, old: bool = False
 ) -> Dict[str, float]:
-    """Get DFTD3 parameter for specified damping method &  correlational functional.
+    """Get dispersion parameters for a damping method and exchange-correlation functional.
 
     Args:
         damping (str): damping method. [zero, bj, zerom, bjm, dftd2] is supported.
@@ -14,7 +14,21 @@ def get_dftd3_default_params(
         old (bool): Use DFT-D2 calculation
 
     Returns:
-        params (Dict): Parameters for s6, rs6, s18, rs18, alp.
+        params (Dict): Dispersion scale factors (`s6`, `s18`) and damping
+            parameters (`rs6`, `rs18`, `alp`).
+
+    Notes:
+        The DFT-D3 keys follow the original Fortran implementation. The key
+        `s18` denotes `s8`, the scale factor for the eighth-order dispersion term.
+        The meanings of `rs6` and `rs18` depend on the damping method.
+
+        ===========  ===  ====
+        damping      rs6  rs18
+        ===========  ===  ====
+        zero         rs6  rs8
+        bj, bjm      a1   a2
+        zerom        rs6  beta
+        ===========  ===  ====
     """
     if old:
         assert damping == "zero", "Only zero damping is supported in DFT-D2"
