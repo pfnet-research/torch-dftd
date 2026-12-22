@@ -114,8 +114,6 @@ else:
 
 
 def count_triplets(counts: Tensor) -> int:
-    if counts.dtype != torch.int64:
-        raise TypeError("counts must have dtype torch.int64")
     return int(torch.sum(counts * (counts - 1) // 2).item())
 
 
